@@ -1,0 +1,42 @@
+<section class="login-wrapper">
+  <div class="login-card">
+
+    @if (!this.loginSuccess) {
+      <h2 class="title">Login Portal</h2>
+
+      <div class="form-group">
+        <label for="userName">Username</label>
+        <input
+          type="text"
+          id="userName"
+          name="userName"
+          placeholder="Admin or User"
+          [(ngModel)]="userName"
+        />
+      </div>
+
+      @if (this.userName !== 'Admin123' && this.userName !== 'Theja') {
+        <div class="error-box">
+          Valid values: <strong>Admin</strong> or <strong>User</strong>
+        </div>
+      }
+
+      <button
+        class="btn-primary"
+        (click)="login()"
+        [disabled]="invalidUserName()"
+      >
+        Sign In
+      </button>
+
+    } @else {
+      <h2 class="welcome">Welcome back</h2>
+      <p class="username">{{ userName }}</p>
+
+      <button class="btn-danger" (click)="logout()">
+        Logout
+      </button>
+    }
+
+  </div>
+</section>
